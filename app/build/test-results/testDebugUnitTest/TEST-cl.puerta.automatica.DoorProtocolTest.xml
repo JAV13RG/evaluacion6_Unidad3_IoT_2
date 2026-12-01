@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.puerta.automatica.DoorProtocolTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-01T18:23:10.536Z" hostname="fedora" time="0.078">
+  <properties/>
+  <testcase name="el CRC del estado coincide con el firmware" classname="cl.puerta.automatica.DoorProtocolTest" time="0.013"/>
+  <testcase name="la clave demo tiene 32 bytes" classname="cl.puerta.automatica.DoorProtocolTest" time="0.014"/>
+  <testcase name="hexToBytes rechaza longitud impar" classname="cl.puerta.automatica.DoorProtocolTest" time="0.002"/>
+  <testcase name="STOP produce la trama de referencia" classname="cl.puerta.automatica.DoorProtocolTest" time="0.036"/>
+  <testcase name="aesEncryptHex exige clave de 32 bytes" classname="cl.puerta.automatica.DoorProtocolTest" time="0.0"/>
+  <testcase name="OPEN produce la trama de referencia" classname="cl.puerta.automatica.DoorProtocolTest" time="0.0"/>
+  <testcase name="CLOSE produce la trama de referencia" classname="cl.puerta.automatica.DoorProtocolTest" time="0.001"/>
+  <testcase name="hexToBytes y bytesToHex son inversos" classname="cl.puerta.automatica.DoorProtocolTest" time="0.002"/>
+  <testcase name="el CRC detecta una trama alterada" classname="cl.puerta.automatica.DoorProtocolTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

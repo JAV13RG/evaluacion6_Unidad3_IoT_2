@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs><style>
+    .title{font:700 30px Arial,sans-serif;fill:#173b34}.sub{font:16px Arial,sans-serif;fill:#53635e}
+    .boundary{fill:#fbfdfc;stroke:#176b5b;stroke-width:3}.uc{fill:#e9f3ef;stroke:#176b5b;stroke-width:2}
+    .txt{font:17px Arial,sans-serif;fill:#17211f;text-anchor:middle}.actor{stroke:#263b36;stroke-width:3;fill:none;stroke-linecap:round}
+    .actorlabel{font:700 18px Arial,sans-serif;fill:#263b36;text-anchor:middle}
+    .line{stroke:#65766f;stroke-width:2;fill:none}.tag{font:14px Arial,sans-serif;fill:#63716d}
+  </style></defs>
+  <rect width="1200" height="820" fill="#f4f7f6"/>
+  <text x="600" y="48" text-anchor="middle" class="title">Sistema de Puerta Automática IoT - Casos de uso</text>
+  <text x="600" y="78" text-anchor="middle" class="sub">UML simplificado · Wi-Fi/HTTPS para administrador y Bluetooth LE local para operador</text>
+  <rect x="245" y="115" width="780" height="650" rx="18" class="boundary"/>
+  <text x="275" y="148" class="sub" font-weight="bold">Sistema Puerta Automática</text>
+
+  <!-- Actor associations, drawn behind the use cases -->
+  <g class="line">
+    <!-- Administrador: casos principales -->
+    <path d="M143 270 L350 220 M143 292 L350 330 M143 325 L350 440"/>
+    <path d="M143 252 L190 252 L190 160 L790 160 L790 178"/>
+    <path d="M143 338 L210 338 L210 382 L630 382 L630 330"/>
+    <!-- Operador: BLE local, monitoreo y accionamiento -->
+    <path d="M143 610 L350 555"/>
+    <path d="M143 620 L195 620 L195 500 L790 500 L790 483"/>
+    <path d="M143 645 L205 645 L205 690 L790 690 L790 677"/>
+    <!-- Servicios externos -->
+    <path d="M950 220 L1060 285 M950 330 L1060 300"/>
+    <path d="M950 525 L1060 610 M950 635 L1060 645"/>
+  </g>
+
+  <!-- Use cases: Administrator -->
+  <ellipse cx="495" cy="220" rx="145" ry="42" class="uc"/><text x="495" y="226" class="txt">Iniciar sesión</text>
+  <ellipse cx="790" cy="220" rx="160" ry="42" class="uc"/><text x="790" y="215" class="txt"><tspan x="790">Monitorear estado</tspan><tspan x="790" dy="21">y alertas</tspan></text>
+  <ellipse cx="495" cy="330" rx="145" ry="42" class="uc"/><text x="495" y="336" class="txt">Consultar eventos</text>
+  <ellipse cx="790" cy="330" rx="160" ry="42" class="uc"/><text x="790" y="325" class="txt"><tspan x="790">Configurar parámetros</tspan><tspan x="790" dy="21">de funcionamiento</tspan></text>
+  <ellipse cx="495" cy="440" rx="145" ry="42" class="uc"/><text x="495" y="446" class="txt">Gestionar operadores</text>
+
+  <!-- Use cases: Operator -->
+  <ellipse cx="495" cy="555" rx="145" ry="42" class="uc"/><text x="495" y="561" class="txt">Conectar por BLE</text>
+  <ellipse cx="790" cy="525" rx="160" ry="42" class="uc"/><text x="790" y="531" class="txt">Monitorear estado local</text>
+  <ellipse cx="790" cy="635" rx="160" ry="42" class="uc"/><text x="790" y="630" class="txt"><tspan x="790">Abrir / cerrar /</tspan><tspan x="790" dy="21">detener puerta</tspan></text>
+
+  <!-- Administrator actor -->
+  <g transform="translate(115 292)">
+    <circle cx="0" cy="-38" r="17" class="actor"/><path d="M0 -21 V35 M-28 0 L0 -10 L28 0 M0 35 L-23 69 M0 35 L23 69" class="actor"/>
+    <text x="0" y="98" class="actorlabel">Administrador</text>
+  </g>
+  <!-- Operator actor -->
+  <g transform="translate(115 625)">
+    <circle cx="0" cy="-38" r="17" class="actor"/><path d="M0 -21 V35 M-28 0 L0 -10 L28 0 M0 35 L-23 69 M0 35 L23 69" class="actor"/>
+    <text x="0" y="98" class="actorlabel">Operador</text>
+  </g>
+  <!-- Backend actor -->
+  <g transform="translate(1090 292)">
+    <rect x="-25" y="-25" width="50" height="54" rx="6" class="actor"/>
+    <path d="M-25 -8 H25 M-25 9 H25 M-10 38 V47 M10 38 V47 M-19 47 H19" class="actor"/>
+    <text x="0" y="76" class="actorlabel">Backend</text><text x="0" y="99" class="tag" text-anchor="middle">HTTPS</text>
+  </g>
+  <!-- ESP32 actor -->
+  <g transform="translate(1090 625)">
+    <rect x="-27" y="-33" width="54" height="66" rx="8" class="actor"/>
+    <path d="M-17 -20 H17 M-17 20 H17 M-40 -20 H-27 M-40 0 H-27 M-40 20 H-27 M27 -20 H40 M27 0 H40 M27 20 H40" class="actor"/>
+    <text x="0" y="63" class="actorlabel">ESP32</text><text x="0" y="85" class="tag" text-anchor="middle">GATT</text>
+  </g>
+
+  <text x="270" y="185" class="tag">Wi-Fi / HTTPS</text>
+  <text x="265" y="690" class="tag">Bluetooth LE local</text>
+  <text x="635" y="735" text-anchor="middle" class="tag">La apertura remota no forma parte de los casos de uso del administrador.</text>
+</svg>

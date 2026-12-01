@@ -1,0 +1,441 @@
+EXPLICACIÓN DEL CÓDIGO — PUERTA AUTOMÁTICA DEMO
+=======================================================
+
+Esta guía corresponde exactamente a MainActivity.kt. Cada número es la línea del archivo; debajo se explica su propósito. Las líneas vacías solo separan bloques.
+
+AVISO DE VERSIÓN: esta guía se generó para la versión inicial simulada y sus números de línea ya no corresponden a la versión BLE actualizada. Se conserva como referencia histórica. La vista Operador usa BLE real mediante app/src/main/java/cl/puerta/automatica/BleDoorClient.kt, el protocolo (AES-256, CRC16 y trama) está en DoorProtocol.kt y el firmware en docs/PuertaESP32_BLE.ino. La vista Administrador y Wi-Fi/HTTPS siguen simulados. Para el estado actual, usa README.md y docs/PRUEBAS.md.
+
+ARCHIVO: app/src/main/java/cl/puerta/automatica/MainActivity.kt
+-----------------------------------------------------------------
+001 | package cl.puerta.automatica
+    -> Declara el paquete al que pertenece la actividad principal.
+002 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+003 | import android.os.Bundle
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+004 | import androidx.activity.ComponentActivity
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+005 | import androidx.activity.compose.setContent
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+006 | import androidx.compose.foundation.layout.*
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+007 | import androidx.compose.foundation.lazy.LazyColumn
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+008 | import androidx.compose.foundation.lazy.items
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+009 | import androidx.compose.material.icons.Icons
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+010 | import androidx.compose.material.icons.filled.*
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+011 | import androidx.compose.material3.*
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+012 | import androidx.compose.runtime.*
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+013 | import androidx.compose.ui.Alignment
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+014 | import androidx.compose.ui.Modifier
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+015 | import androidx.compose.ui.graphics.Color
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+016 | import androidx.compose.ui.text.font.FontWeight
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+017 | import androidx.compose.ui.text.input.PasswordVisualTransformation
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+018 | import androidx.compose.ui.unit.dp
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+019 | import java.text.SimpleDateFormat
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+020 | import java.util.Date
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+021 | import java.util.Locale
+    -> Importa una API de Android, Kotlin o Jetpack Compose utilizada en el archivo.
+022 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+023 | private val Verde = Color(0xFF176B5B)
+    -> Define el color verde corporativo utilizado en iconos y estados correctos.
+024 | private val Fondo = Color(0xFFF3F6F5)
+    -> Define el color de fondo general de las pantallas.
+025 | private val Gris = Color(0xFF66736F)
+    -> Define el color secundario para información de apoyo.
+026 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+027 | class MainActivity : ComponentActivity() {
+    -> Declara la actividad principal que Android abre al iniciar la aplicación.
+028 |     override fun onCreate(savedInstanceState: Bundle?) {
+    -> Sobrescribe el método de ciclo de vida ejecutado al crear la pantalla principal.
+029 |         super.onCreate(savedInstanceState)
+    -> Ejecuta la inicialización original de la clase Activity.
+030 |         setContent {
+    -> Declara que la interfaz de esta actividad se construirá con Jetpack Compose.
+031 |             MaterialTheme(colorScheme = lightColorScheme(primary = Verde, background = Fondo, surface = Color.White)) {
+    -> Aplica Material Design 3 y define los colores principales de la aplicación.
+032 |                 DemoPuertaApp()
+    -> Invoca la función composable que contiene el flujo completo de la demo.
+033 |             }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+034 |         }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+035 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+036 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+037 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+038 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+039 | private fun DemoPuertaApp() {
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+040 |     var rol by remember { mutableStateOf("ADMIN") }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+041 |     var usuario by remember { mutableStateOf("") }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+042 |     var clave by remember { mutableStateOf("") }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+043 |     var sesion by remember { mutableStateOf(false) }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+044 |     var error by remember { mutableStateOf("") }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+045 |     var estado by remember { mutableStateOf("CERRADA") }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+046 |     var conectado by remember { mutableStateOf(false) }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+047 |     var obstaculo by remember { mutableStateOf(false) }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+048 |     var distancia by remember { mutableFloatStateOf(80f) }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+049 |     var segundos by remember { mutableFloatStateOf(8f) }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+050 |     var velocidad by remember { mutableFloatStateOf(70f) }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+051 |     var automatico by remember { mutableStateOf(true) }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+052 |     var alias by remember { mutableStateOf("") }
+    -> Crea estado observable; al cambiar, Compose recompone los elementos que leen ese valor.
+053 |     val operadores = remember { mutableStateListOf("operador01", "operador02") }
+    -> Crea una lista observable para que altas y bajas se reflejen automáticamente en pantalla.
+054 |     val eventos = remember { mutableStateListOf("Sistema iniciado · ${horaActual()}", "Puerta cerrada · ${horaActual()}") }
+    -> Crea una lista observable para que altas y bajas se reflejen automáticamente en pantalla.
+055 |     val scope = rememberCoroutineScope()
+    -> Declara una referencia de solo lectura para un valor, colección o función calculada.
+056 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+057 |     if (!sesion) {
+    -> Evalúa una condición para decidir qué acción o interfaz corresponde.
+058 |         LoginDemo(
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+059 |             rol = rol, onRol = { rol = it }, usuario = usuario, onUsuario = { usuario = it },
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+060 |             clave = clave, onClave = { clave = it }, error = error,
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+061 |             onIngresar = {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+062 |                 val valido = if (rol == "ADMIN") usuario == "admin" && clave == "admin123"
+    -> Declara una referencia de solo lectura para un valor, colección o función calculada.
+063 |                              else usuario == "operador" && clave == "operador123"
+    -> Define el comportamiento alternativo cuando no se cumplen las condiciones anteriores.
+064 |                 if (valido) { sesion = true; error = ""; conectado = false }
+    -> Evalúa una condición para decidir qué acción o interfaz corresponde.
+065 |                 else error = "Credenciales incorrectas. Revisa los datos de demostración."
+    -> Define el comportamiento alternativo cuando no se cumplen las condiciones anteriores.
+066 |             }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+067 |         )
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+068 |     } else if (rol == "ADMIN") {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+069 |         AdminDemo(
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+070 |             estado, obstaculo, distancia, { distancia = it }, segundos, { segundos = it },
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+071 |             velocidad, { velocidad = it }, automatico, { automatico = it }, eventos.toList(),
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+072 |             operadores.toList(), alias, { alias = it },
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+073 |             onAgregar = { if (alias.isNotBlank() && alias !in operadores) { operadores.add(alias.trim()); eventos.add(0, "Operador ${alias.trim()} agregado · ${horaActual()}"); alias = "" } },
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+074 |             onRevocar = { operadores.remove(it); eventos.add(0, "Operador $it revocado · ${horaActual()}") },
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+075 |             onLogout = { sesion = false; usuario = ""; clave = "" },
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+076 |             onObstaculo = { obstaculo = it; eventos.add(0, "${if (it) "Obstáculo detectado" else "Obstáculo despejado"} · ${horaActual()}") }
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+077 |         )
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+078 |     } else {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+079 |         OperadorDemo(
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+080 |             estado = estado, conectado = conectado, obstaculo = obstaculo,
+    -> Cambia el estado de la puerta simulada.
+081 |             onConectar = { conectado = !conectado; eventos.add(0, "${if (conectado) "Bluetooth LE conectado" else "Bluetooth LE desconectado"} · ${horaActual()}") },
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+082 |             onComando = { comando ->
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+083 |                 if (!conectado) {
+    -> Evalúa una condición para decidir qué acción o interfaz corresponde.
+084 |                     eventos.add(0, "Comando rechazado: sin conexión BLE · ${horaActual()}")
+    -> Añade un evento al principio del historial para que aparezca como el más reciente.
+085 |                 } else if (comando == "ABRIR" && obstaculo) {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+086 |                     eventos.add(0, "Apertura bloqueada: obstáculo · ${horaActual()}")
+    -> Añade un evento al principio del historial para que aparezca como el más reciente.
+087 |                 } else {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+088 |                     estado = when (comando) {
+    -> Cambia el estado de la puerta simulada.
+089 |                         "ABRIR" -> "ABIERTA"
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+090 |                         "CERRAR" -> if (obstaculo) "OBSTRUIDA" else "CERRADA"
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+091 |                         else -> "DETENIDA"
+    -> Define el comportamiento alternativo cuando no se cumplen las condiciones anteriores.
+092 |                     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+093 |                     eventos.add(0, "$comando ejecutado · ${horaActual()}")
+    -> Añade un evento al principio del historial para que aparezca como el más reciente.
+094 |                 }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+095 |             },
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+096 |             onLogout = { sesion = false; usuario = ""; clave = "" }
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+097 |         )
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+098 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+099 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+100 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+101 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+102 | private fun LoginDemo(rol: String, onRol: (String) -> Unit, usuario: String, onUsuario: (String) -> Unit,
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+103 |                       clave: String, onClave: (String) -> Unit, error: String, onIngresar: () -> Unit) {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+104 |     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center) {
+    -> Distribuye los componentes hijos verticalmente.
+105 |         Icon(Icons.Default.DoorFront, null, tint = Verde, modifier = Modifier.size(54.dp))
+    -> Muestra un icono que refuerza visualmente la acción o el estado.
+106 |         Text("Puerta Automática", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+107 |         Text("Sistema de control de acceso IoT", color = Gris)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+108 |         Spacer(Modifier.height(12.dp))
+    -> Inserta espacio vacío entre controles.
+109 |         DemoBanner()
+    -> Inserta el aviso que identifica claramente la aplicación como simulador.
+110 |         Spacer(Modifier.height(18.dp))
+    -> Inserta espacio vacío entre controles.
+111 |         Text("Tipo de usuario", fontWeight = FontWeight.SemiBold)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+112 |         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    -> Distribuye los componentes hijos horizontalmente.
+113 |             FilterChip(selected = rol == "ADMIN", onClick = { onRol("ADMIN") }, label = { Text("Administrador") })
+    -> Asocia una acción al toque del usuario.
+114 |             FilterChip(selected = rol == "OPERADOR", onClick = { onRol("OPERADOR") }, label = { Text("Operador") })
+    -> Asocia una acción al toque del usuario.
+115 |         }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+116 |         OutlinedTextField(usuario, onUsuario, Modifier.fillMaxWidth(), label = { Text("Usuario") }, singleLine = true)
+    -> Muestra un campo editable para usuario, contraseña o alias.
+117 |         Spacer(Modifier.height(8.dp))
+    -> Inserta espacio vacío entre controles.
+118 |         OutlinedTextField(clave, onClave, Modifier.fillMaxWidth(), label = { Text("Contraseña") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
+    -> Muestra un campo editable para usuario, contraseña o alias.
+119 |         if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
+    -> Evalúa una condición para decidir qué acción o interfaz corresponde.
+120 |         Spacer(Modifier.height(14.dp))
+    -> Inserta espacio vacío entre controles.
+121 |         Button(onClick = onIngresar, Modifier.fillMaxWidth().height(50.dp)) { Text("Ingresar") }
+    -> Asocia una acción al toque del usuario.
+122 |         Spacer(Modifier.height(14.dp))
+    -> Inserta espacio vacío entre controles.
+123 |         Card { Column(Modifier.padding(12.dp)) {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+124 |             Text("Credenciales de demostración", fontWeight = FontWeight.Bold)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+125 |             Text("Administrador: admin / admin123")
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+126 |             Text("Operador: operador / operador123")
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+127 |         } }
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+128 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+129 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+130 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+131 | @OptIn(ExperimentalMaterial3Api::class)
+    -> Autoriza el uso de una API Material 3 marcada como experimental, como TopAppBar.
+132 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+133 | private fun AdminDemo(estado: String, obstaculo: Boolean, distancia: Float, onDistancia: (Float) -> Unit,
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+134 |                       segundos: Float, onSegundos: (Float) -> Unit, velocidad: Float, onVelocidad: (Float) -> Unit,
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+135 |                       automatico: Boolean, onAutomatico: (Boolean) -> Unit, eventos: List<String>, operadores: List<String>,
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+136 |                       alias: String, onAlias: (String) -> Unit, onAgregar: () -> Unit, onRevocar: (String) -> Unit,
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+137 |                       onLogout: () -> Unit, onObstaculo: (Boolean) -> Unit) {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+138 |     Scaffold(topBar = { TopAppBar(title = { Text("Panel administrador") }, actions = { TextButton(onClick = onLogout) { Text("Salir") } }) }) { padding ->
+    -> Asocia una acción al toque del usuario.
+139 |         LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    -> Crea una lista vertical desplazable y eficiente.
+140 |             item { DemoBanner() }
+    -> Agrega un elemento individual a la lista desplazable.
+141 |             item { CardPanel("Conexión Wi-Fi", "Conectado · ESP32-DEMO · HTTPS simulado", Icons.Default.Wifi) }
+    -> Agrega un elemento individual a la lista desplazable.
+142 |             item { EstadoCard(estado, obstaculo) }
+    -> Agrega un elemento individual a la lista desplazable.
+143 |             item { Text("Monitoreo", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
+    -> Agrega un elemento individual a la lista desplazable.
+144 |             item { Row(verticalAlignment = Alignment.CenterVertically) { Text("Simular obstáculo", Modifier.weight(1f)); Switch(obstaculo, onObstaculo) } }
+    -> Agrega un elemento individual a la lista desplazable.
+145 |             item { Divider() }
+    -> Agrega un elemento individual a la lista desplazable.
+146 |             item { Text("Configuración de la puerta", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
+    -> Agrega un elemento individual a la lista desplazable.
+147 |             item { SliderSetting("Distancia de detección", distancia, 20f..200f, "${distancia.toInt()} cm", onDistancia) }
+    -> Agrega un elemento individual a la lista desplazable.
+148 |             item { SliderSetting("Tiempo abierta", segundos, 3f..30f, "${segundos.toInt()} segundos", onSegundos) }
+    -> Agrega un elemento individual a la lista desplazable.
+149 |             item { SliderSetting("Velocidad", velocidad, 30f..100f, "${velocidad.toInt()} %", onVelocidad) }
+    -> Agrega un elemento individual a la lista desplazable.
+150 |             item { Row(verticalAlignment = Alignment.CenterVertically) { Text("Modo automático", Modifier.weight(1f)); Switch(automatico, onAutomatico) } }
+    -> Agrega un elemento individual a la lista desplazable.
+151 |             item { Text("Los cambios se aplican al ESP32 ficticio al instante.", color = Gris, style = MaterialTheme.typography.bodySmall) }
+    -> Agrega un elemento individual a la lista desplazable.
+152 |             item { Text("Gestión de operadores", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
+    -> Agrega un elemento individual a la lista desplazable.
+153 |             item { Row(verticalAlignment = Alignment.CenterVertically) { OutlinedTextField(alias, onAlias, Modifier.weight(1f), label = { Text("Alias nuevo") }, singleLine = true); Spacer(Modifier.width(8.dp)); Button(onClick = onAgregar) { Text("Agregar") } } }
+    -> Asocia una acción al toque del usuario.
+154 |             items(operadores) { op -> Card { Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) { Text(op, Modifier.weight(1f)); TextButton(onClick = { onRevocar(op) }) { Text("Revocar") } } } }
+    -> Asocia una acción al toque del usuario.
+155 |             item { Text("Historial de eventos", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
+    -> Agrega un elemento individual a la lista desplazable.
+156 |             items(eventos.take(20)) { evento -> ListItem(headlineContent = { Text(evento) }, leadingContent = { Icon(Icons.Default.History, null) }) }
+    -> Genera una fila de interfaz por cada elemento de la colección.
+157 |         }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+158 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+159 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+160 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+161 | @OptIn(ExperimentalMaterial3Api::class)
+    -> Autoriza el uso de una API Material 3 marcada como experimental, como TopAppBar.
+162 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+163 | private fun OperadorDemo(estado: String, conectado: Boolean, obstaculo: Boolean, onConectar: () -> Unit,
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+164 |                          onComando: (String) -> Unit, onLogout: () -> Unit) {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+165 |     Scaffold(topBar = { TopAppBar(title = { Text("Panel operador") }, actions = { TextButton(onClick = onLogout) { Text("Salir") } }) }) { padding ->
+    -> Asocia una acción al toque del usuario.
+166 |         Column(Modifier.fillMaxSize().padding(padding).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    -> Distribuye los componentes hijos verticalmente.
+167 |             DemoBanner()
+    -> Inserta el aviso que identifica claramente la aplicación como simulador.
+168 |             CardPanel("Conexión Bluetooth LE", if (conectado) "Conectado al ESP32-DEMO" else "Desconectado · conecta para operar", Icons.Default.Bluetooth)
+    -> Inserta una tarjeta reutilizable de conexión o información.
+169 |             Button(onClick = onConectar, Modifier.fillMaxWidth()) { Icon(Icons.Default.Bluetooth, null); Spacer(Modifier.width(8.dp)); Text(if (conectado) "Desconectar" else "Buscar y conectar ESP32") }
+    -> Asocia una acción al toque del usuario.
+170 |             EstadoCard(estado, obstaculo)
+    -> Inserta la tarjeta que muestra el estado de la puerta y la hora.
+171 |             if (obstaculo) Text("Obstáculo detectado: la apertura está bloqueada.", color = MaterialTheme.colorScheme.error)
+    -> Evalúa una condición para decidir qué acción o interfaz corresponde.
+172 |             Text("Controles de puerta", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+173 |             Button(onClick = { onComando("ABRIR") }, enabled = conectado && !obstaculo, Modifier.fillMaxWidth().height(58.dp)) { Icon(Icons.Default.LockOpen, null); Spacer(Modifier.width(8.dp)); Text("ABRIR PUERTA") }
+    -> Asocia una acción al toque del usuario.
+174 |             OutlinedButton(onClick = { onComando("CERRAR") }, enabled = conectado, Modifier.fillMaxWidth().height(54.dp)) { Icon(Icons.Default.Lock, null); Spacer(Modifier.width(8.dp)); Text("CERRAR PUERTA") }
+    -> Asocia una acción al toque del usuario.
+175 |             OutlinedButton(onClick = { onComando("DETENER") }, enabled = conectado, Modifier.fillMaxWidth().height(54.dp)) { Icon(Icons.Default.Stop, null); Spacer(Modifier.width(8.dp)); Text("DETENER") }
+    -> Asocia una acción al toque del usuario.
+176 |             Text("El operador solo puede accionar la puerta cuando la conexión BLE está activa.", color = Gris)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+177 |         }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+178 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+179 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+180 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+181 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+182 | private fun DemoBanner() {
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+183 |     Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF2D8))) {
+    -> Agrupa contenido dentro de una tarjeta Material Design.
+184 |         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    -> Distribuye los componentes hijos horizontalmente.
+185 |             Icon(Icons.Default.Science, null, tint = Color(0xFF8A5A00))
+    -> Muestra un icono que refuerza visualmente la acción o el estado.
+186 |             Spacer(Modifier.width(8.dp))
+    -> Inserta espacio vacío entre controles.
+187 |             Column { Text("MODO DEMOSTRACIÓN", fontWeight = FontWeight.Bold, color = Color(0xFF805000)); Text("ESP32 ficticio: no controla una puerta física.", style = MaterialTheme.typography.bodySmall) }
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+188 |         }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+189 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+190 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+191 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+192 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+193 | private fun CardPanel(titulo: String, detalle: String, icono: androidx.compose.ui.graphics.vector.ImageVector) {
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+194 |     Card { Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icono, null, tint = Verde, modifier = Modifier.size(30.dp)); Spacer(Modifier.width(12.dp)); Column { Text(titulo, fontWeight = FontWeight.Bold); Text(detalle, color = Gris) } } }
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+195 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+196 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+197 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+198 | private fun EstadoCard(estado: String, obstaculo: Boolean) {
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+199 |     Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
+    -> Agrupa contenido dentro de una tarjeta Material Design.
+200 |         Column(Modifier.fillMaxWidth().padding(18.dp)) {
+    -> Distribuye los componentes hijos verticalmente.
+201 |             Text("Estado actual de la puerta", color = Gris)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+202 |             Text(if (obstaculo) "OBSTÁCULO DETECTADO" else estado, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = if (obstaculo) Color(0xFFB3261E) else Verde)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+203 |             Text("Última actualización: ${horaActual()}", color = Gris, style = MaterialTheme.typography.bodySmall)
+    -> Dibuja una etiqueta o mensaje visible en la interfaz.
+204 |         }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+205 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+206 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+207 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+208 | @Composable
+    -> Anotación obligatoria para funciones que describen interfaz de usuario en Compose.
+209 | private fun SliderSetting(titulo: String, valor: Float, rango: ClosedFloatingPointRange<Float>, etiqueta: String, onChange: (Float) -> Unit) {
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.
+210 |     Column {
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+211 |         Row { Text(titulo, Modifier.weight(1f)); Text(etiqueta, fontWeight = FontWeight.Bold, color = Verde) }
+    -> Completa los parámetros, contenido o estructura del componente o bloque actual.
+212 |         Slider(value = valor, onValueChange = onChange, valueRange = rango)
+    -> Recibe el valor nuevo de un campo o slider y permite actualizar el estado.
+213 |     }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+214 | }
+    -> Cierra el bloque, lambda o llamada que se abrió anteriormente.
+215 | 
+    -> Separación visual entre instrucciones; no ejecuta ninguna acción.
+216 | private fun horaActual(): String = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
+    -> Declara una función privada reutilizable que construye una pantalla o componente de interfaz.

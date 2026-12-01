@@ -1,0 +1,4 @@
+cl.puerta.automatica.test.app-androidTest-0 /home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/generated/res/resValues/androidTest/debug
+cl.puerta.automatica.test.app-mergeDebugAndroidTestResources-1 /home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+cl.puerta.automatica.test.app-mergeDebugAndroidTestResources-2 /home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+cl.puerta.automatica.test.app-debugAndroidTest-3 /home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources

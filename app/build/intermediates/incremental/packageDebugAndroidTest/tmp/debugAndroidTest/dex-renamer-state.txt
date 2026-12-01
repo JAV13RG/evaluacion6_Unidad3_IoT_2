@@ -1,0 +1,4 @@
+#Tue Dec 01 15:31:41 GMT-03:00 2026
+base.0=/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/dex/debugAndroidTest/mergeProjectDexDebugAndroidTest/0/classes.dex
+path.0=0/classes.dex
+renamed.0=classes.dex

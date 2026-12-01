@@ -1,0 +1,34 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="cl.puerta.automatica.test" >
+4
+5    <uses-sdk
+5-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:5:5-74
+6        android:minSdkVersion="26"
+6-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:5:15-41
+7        android:targetSdkVersion="35" />
+7-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:5:42-71
+8
+9    <instrumentation
+9-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:11:5-15:70
+10        android:name="android.test.InstrumentationTestRunner"
+10-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:11:22-75
+11        android:functionalTest="false"
+11-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:14:22-52
+12        android:handleProfiling="false"
+12-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:13:22-53
+13        android:label="Tests for cl.puerta.automatica"
+13-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:15:22-68
+14        android:targetPackage="cl.puerta.automatica" />
+14-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:12:22-66
+15
+16    <application
+16-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:7:5-9:19
+17        android:debuggable="true"
+18        android:extractNativeLibs="false" >
+19        <uses-library android:name="android.test.runner" />
+19-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:8:9-60
+19-->/home/javier/Documentos/INACAP/IoT/Ev4/PuertaAutomaticaAndroid_BLE/PuertaAutomaticaAndroid/app/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest408528982277345045.xml:8:23-57
+20    </application>
+21
+22</manifest>
